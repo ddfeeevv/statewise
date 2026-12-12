@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>Statewise · Штаты США</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" width="38">
+            <path fill="#13b597" d="M2 10L13 5V31L2 36Z" />
+            <path fill="#087b70" d="M15 5L25 10V36L15 31Z" />
+            <path fill="#13b597" d="M27 10L38 5V31L27 36Z" /></svg
+          >Statewise
+        </div>
+        <nav id="nav"></nav>
+        <div id="actions"></div>
+      </div>
+    </header>
+    <main>
+      <div class="top">
+        <h1 id="heading"></h1>
+        <div id="modes"></div>
+      </div>
+      <div id="layout">
+        <section id="atlas">
+          <svg id="map" viewBox="0 0 1000 640" aria-label="Карта США">
+            <g id="world">
+              <g id="land"></g>
+              <g id="labels"></g>
+            </g>
+          </svg>
+          <div class="north">
+            N<svg viewBox="0 0 30 36">
+              <path fill="#456779" d="M15 2L27 33L15 25Z" />
+              <path fill="#94b0bc" d="M15 2L3 33L15 25Z" />
+            </svg>
+          </div>
+          <div id="zoom"></div>
+          <div id="legend"></div>
+        </section>
+        <aside id="panel" aria-live="polite"></aside>
+      </div>
+      <section id="stats" hidden></section>
+    </main>
+    <dialog id="popup"></dialog>
+    <script src="states.js"></script>
+    <script src="icons.js"></script>
+    <script src="locales.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
