@@ -153,7 +153,7 @@ function tr(text) {
 }
 function preferences() {
   return (
-    `<select aria-label="Язык" id="language">${["ru", "en", "uz"].map((k) => '<option value="' + k + '" ' + (lang === k ? "selected" : "") + ">" + k.toUpperCase() + "</option>").join("")}</select>` +
+    `<span class="language-picker"><select aria-label="Язык" id="language">${["ru", "en", "uz"].map((k) => '<option value="' + k + '" ' + (lang === k ? "selected" : "") + ">" + k.toUpperCase() + "</option>").join("")}</select>${icon("chevron-down")}</span>` +
     btn(
       "",
       dark ? "sun" : "moon",

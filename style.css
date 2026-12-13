@@ -103,7 +103,8 @@ button {
   font-size: 14px;
   transition: background 0.15s;
 }
-button:hover {
+button:hover,
+.language-picker select:hover {
   background: #edf3f6;
 }
 button:disabled {
@@ -611,8 +612,25 @@ input[type="checkbox"] {
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
+.language-picker {
+  position: relative;
+  display: flex;
+  align-self: stretch;
+}
+.language-picker .lucide {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
 #actions select {
-  width: auto;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  transition: background 0.15s;
+  padding: 0 31px 0 12px;
+  width: 66px;
   font-weight: 700;
   font-size: 13px;
 }
@@ -650,7 +668,8 @@ html.dark {
 .dark .primary {
   background: #067765;
 }
-.dark button:hover {
+.dark button:hover,
+.dark .language-picker select:hover {
   background: #31485c;
 }
 .dark :is(.on, .soft, .active, .badge) {
@@ -688,8 +707,14 @@ html.dark {
   #actions {
     gap: 4px;
   }
-  #actions button,
   #actions select {
+    width: 53px;
+    padding: 0 22px 0 8px;
+  }
+  .language-picker .lucide {
+    right: 5px;
+  }
+  #actions button {
     padding: 8px;
   }
   .brand {
