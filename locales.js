@@ -126,6 +126,8 @@ const words = `
 Со второго|Second try|Ikkinchi
 С третьего|Third try|Uchinchi
 С помощью|Assisted|Yordam bilan
+Размыть карту|Blur map|Xaritani xiralashtirish
+Показать карту|Show map|Xaritani ko‘rsatish
 Приблизить|Zoom in|Kattalashtirish
 Отдалить|Zoom out|Kichraytirish
 Сбросить масштаб|Reset zoom|Asl o‘lcham

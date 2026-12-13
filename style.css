@@ -190,6 +190,27 @@ dialog {
   touch-action: none;
   user-select: none;
 }
+#mapVisibility {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  color: var(--green);
+  box-shadow: 0 2px 9px #33486519;
+}
+#map.blurred {
+  filter: blur(clamp(12px, 2vw, 32px));
+  pointer-events: none;
+}
+#map.blurred #land path {
+  fill: #9bdaca !important;
+  stroke: none;
+  transition: none;
+}
+#map.blurred #labels,
+#map.blurred ~ #mapVisibility .eye,
+#map:not(.blurred) ~ #mapVisibility .eye-off {
+  display: none;
+}
 #land path {
   fill: #9bdaca;
   stroke: white;

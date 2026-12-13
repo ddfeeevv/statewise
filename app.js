@@ -49,6 +49,7 @@ const by = (code) => states.find((s) => s.code === code),
     return a;
   };
 const defaultDB = () => ({
+  blurMap: false,
   history: [],
   errors: {},
   pairs: {},
@@ -117,6 +118,7 @@ function restore() {
   const count = (n) => Number.isSafeInteger(n) && n >= 0;
   const time = (n) => Number.isFinite(n) && n >= 0;
   const skill = (k) => typeof k === "string" && Object.hasOwn(skills, k);
+  clean.blurMap = raw.blurMap === true;
   const cfg = raw.cfg || {};
   if ([10, 25, 50].includes(cfg.count)) clean.cfg.count = cfg.count;
   for (const k of ["timer", "hints"])
@@ -832,13 +834,22 @@ land.innerHTML = states
 function paint() {
   let study = page === "learn",
     live = study || (!finished && !review && mapSkill(kind()));
+  const toggle = $("mapVisibility");
+  toggle.hidden = page !== "train" || finished || mapSkill(kind());
+  const blurred = !toggle.hidden && db.blurMap;
+  toggle.title = tr(blurred ? "Показать карту" : "Размыть карту");
+  toggle.setAttribute("aria-label", toggle.title);
+  svg.classList.toggle("blurred", blurred);
+  svg.inert = blurred;
+  $("zoom").hidden = blurred;
   land.classList.toggle("live", live);
   let labels = "";
   for (let s of states) {
     let el = $(s.code),
       active = study
         ? s === selected
-        : !finished &&
+        : !blurred &&
+          !finished &&
           target() === s &&
           (!mapSkill(kind()) || hinted || review);
     let grade = study ? undefined : done[s.code];
@@ -996,6 +1007,12 @@ const actions = {
   },
   skip: () => record(true),
   answer: attempt,
+  toggleMap: () => {
+    db.blurMap = !db.blurMap;
+    save();
+    paint();
+    $("answer")?.focus({ preventScroll: true });
+  },
   zoomIn: () => zoom(1.5),
   zoomOut: () => zoom(1 / 1.5),
 };
